@@ -1,0 +1,106 @@
+// One Man Band — Bootstrap theme overrides.
+// Every value here comes from omb-design-system/tokens.json. This file only sets
+// Bootstrap's own Sass variables so the rest of the app can stay on stock Bootstrap
+// classes (no proprietary omb-* CSS is reproduced here).
+
+// ---- Fonts --------------------------------------------------------------
+$font-family-sans-serif: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+$font-family-base: $font-family-sans-serif;
+$headings-font-weight: 600;
+$font-size-base: .9375rem; // 15px, OMB `body`
+$line-height-base: 1.4667; // 22px / 15px
+$small-font-size: .8667em; // 13px against the 15px base, OMB `label`
+
+// ---- Shape ----------------------------------------------------------------
+$border-radius-sm: .375rem; // 6px — chips, inputs, meter caps
+$border-radius: .625rem; // 10px — buttons, track lanes
+$border-radius-lg: 1rem; // 16px — panels, sheets, loop pads
+$border-radius-pill: 50rem;
+$btn-border-radius-lg: $border-radius; // OMB has no larger radius for big buttons
+
+// 4px grid. Bootstrap's default scale already hits space-1/2/4/6; add space-8 (32px).
+$spacers: map-merge(
+  (
+    0: 0,
+    1: .25rem,
+    // 4px
+    2: .5rem,
+    // 8px
+    3: 1rem,
+    // 16px
+    4: 1.5rem,
+    // 24px
+    5: 2rem,
+    // 32px
+  ),
+  ()
+);
+
+// Minimum tap target (`hit-min`) is 44px: tuned through button/input padding so the
+// control height lands on 44 / 36 (sm) / 52 (lg) without touching component CSS.
+$input-btn-padding-y: .625rem; // 44px @ 15px/1.4667 line-height
+$input-btn-padding-x: 1rem;
+$input-btn-padding-y-sm: .375rem; // 36px
+$input-btn-padding-x-sm: .75rem;
+$input-btn-font-size-sm: .8667em;
+$input-btn-padding-y-lg: .875rem; // 52px
+$input-btn-padding-x-lg: 1.5rem;
+
+// ---- Color: Studio (light) is the Bootstrap "root" palette ----------------
+$body-bg: #F6F3EE; // bg-000
+$body-color: #1A1815; // ink
+$body-secondary-color: #5F584E; // ink-muted
+$body-secondary-bg: #ECE7DE; // bg-200 — raised surfaces, inputs
+$body-tertiary-color: #9A9285; // ink-faint (non-text use only, per brand book)
+$body-tertiary-bg: #FFFFFF; // bg-100 — panels
+$body-emphasis-color: $body-color;
+$border-color: #D6CEC0; // line
+$border-color-translucent: rgba($body-color, .1);
+
+// ---- Color: Stage (dark) is the app's default theme ------------------------
+$body-bg-dark: #0F0E0D;
+$body-color-dark: #F3EEE6;
+$body-secondary-color-dark: #A8A094;
+$body-secondary-bg-dark: #24221F;
+$body-tertiary-color-dark: #6E675E;
+$body-tertiary-bg-dark: #191816;
+$body-emphasis-color-dark: $body-color-dark;
+$border-color-dark: #3A3632;
+$border-color-translucent-dark: rgba($body-color-dark, .12);
+
+// ---- Brand & state colours (identical in both themes, per tokens.json) ----
+$primary: #C6F432; // OMB Lime — primary fill, playhead, active ring
+$danger: #FF5B4F; // state-record
+$warning: #FFB43C; // state-overdub
+$success: #C6F432; // state-play shares the brand lime on purpose
+$secondary: #6E675E; // state-muted
+
+// ---- Form controls & floating surfaces -------------------------------------
+// Inputs and selects sit on the raised surface (bg-200), not the page background.
+// (Using the literal `--bs-` prefix: $prefix itself isn't defined until
+// bootstrap/scss/variables loads, which happens after this file.)
+$input-bg: var(--bs-secondary-bg);
+$input-focus-bg: $input-bg;
+$form-select-bg: $input-bg;
+
+// Dropdowns, menus, modals, drawers and toasts float on the panel surface
+// (bg-100) with the one "shadow-pop" elevation shadow.
+$shadow-pop: 0 16px 40px rgba(0, 0, 0, .45);
+$dropdown-bg: var(--bs-tertiary-bg);
+$dropdown-link-hover-bg: var(--bs-secondary-bg);
+$dropdown-link-active-bg: var(--bs-secondary-bg);
+$dropdown-link-active-color: var(--bs-emphasis-color);
+$dropdown-box-shadow: $shadow-pop;
+$modal-content-bg: var(--bs-tertiary-bg);
+$modal-box-shadow: $shadow-pop;
+$offcanvas-bg-color: var(--bs-tertiary-bg);
+$offcanvas-box-shadow: $shadow-pop;
+$toast-background-color: var(--bs-tertiary-bg);
+$toast-box-shadow: $shadow-pop;
+$card-bg: var(--bs-tertiary-bg);
+
+// Keyboard focus ring: a 2px ink outline, never lime (never reads as "playing").
+$focus-ring-width: 2px;
+$focus-ring-opacity: 1;
+$focus-ring-color: var(--bs-emphasis-color);

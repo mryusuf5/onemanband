@@ -1,0 +1,16 @@
+// Loop layer colours (track-1 … track-6), added to Bootstrap's own $theme-colors
+// map so the utility API generates .text-track-1, .bg-track-1, .border-track-1,
+// .btn-track-1, .text-bg-track-1 … for all six, same as any built-in color.
+// Must be imported after bootstrap/scss/variables (which defines $theme-colors)
+// and before bootstrap/scss/maps (which builds the derived color maps from it).
+$theme-colors: map-merge(
+  $theme-colors,
+  (
+    "track-1": #C6F432,
+    "track-2": #62C4FF,
+    "track-3": #FF8EC2,
+    "track-4": #56E0B4,
+    "track-5": #B7A4FF,
+    "track-6": #E8D3A6,
+  )
+);
